@@ -11,7 +11,6 @@ export default defineConfig({
     ],
     build: {
         lib: {
-            // entry: 'src/index.ts',
             entry: {
                 index: 'src/index.ts',
                 BrowserAudioDriver: 'src/BrowserAudioDriver.ts',
