@@ -1,14 +1,14 @@
 # @gtatunes/browser-player
 
-The browser implementation for [`@gtatunes/player-dk`](https://github.com/gtatunes/player-dk)
+The browser implementation for [`@gtatunes/player-dk`](https://github.com/gtatunes/player-dk).
 
-*It's also recommended to read the documentation for both [`@gtatunes/rest-dk`](https://github.com/gtatunes/rest-dk) & [`@gtatunes/player-dk`](https://github.com/gtatunes/player-dk)*
+*It's also recommended to read the documentation for [`@gtatunes/rest-dk`](https://github.com/gtatunes/rest-dk) and [`@gtatunes/player-dk`](https://github.com/gtatunes/player-dk).*
 
 ## Installation
 
-Update your `package.json` and append the following package definition.
+Add the following package definition to your `package.json`:
 
-```JSON
+```json
 {
     "dependencies": {
         "@gtatunes/browser-player": "github:gtatunes/browser-player#v0.0.1-prerelease"
@@ -22,9 +22,9 @@ npm install @gtatunes/browser-player # soon™
 
 ## Worker Script Proxy
 
-Before using the Browser Player implementation you need to proxy (or host) the browser worker scripts. These scripts are for handling low level audio tasks.
+Before using the Browser Player implementation, you must proxy (or host) the browser worker scripts. These scripts handle low-level audio processing tasks.
 
-The `install-gtatunes-browser-player-workers.sh` script can be utilized for creating a workflow to handle updating these scripts.
+The `install-gtatunes-browser-player-workers.sh` script can be used to automate the installation and updating of these scripts as part of your deployment workflow.
 
 ## Setup
 
@@ -38,7 +38,7 @@ const player = createGTATunesPlayer(
 ); // see @gtatunes/player-dk
 
 const audioDriver = new BrowserAudioDriver(
-    undefined, // You can provide your own HTMLAudioElement if you want, otherwise the AudioDriver will initialize one for you
+    undefined, // Optionally provide your own HTMLAudioElement; otherwise, the driver will create one.
     '/assets/gtatunes/pcm-player.worklet.js' // PCM worklet proxy (see #worker-script-proxy)
 );
 
@@ -51,30 +51,30 @@ const engine = new BrowserPlaybackEngine(
 );
 
 const playback = new GTATunesPlayback<
-    GTATunesPlayer.SanAndreas.BroadcastItem, // The GTATunesPlayer namespace provides a generic "BroadcastItem" for all games
+    GTATunesPlayer.SanAndreas.BroadcastItem, // The GTATunesPlayer namespace provides a generic BroadcastItem type for all games.
     typeof engine
 >(engine, player);
 ```
 
 ## BrowserAudioDriver
 
-This implementation provides two properties...
+This implementation exposes two properties:
 
 - `audio` - [HTMLAudioElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement)
 - `context` - [AudioContext](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext)
 
 ## BrowserPlaybackEngine
 
-This implementation forwards properties from `BrowserAudioDriver`
+This implementation forwards the following properties from `BrowserAudioDriver`:
 
 - `audioEl` - [HTMLAudioElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement)
 - `context` - [AudioContext](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext)
 
 ## MediaSession
 
-There is a composable for syncing the playback state with the [`mediaSession`](https://developer.mozilla.org/en-US/docs/Web/API/MediaSession).
+A composable is provided for synchronizing playback state with the browser's [`mediaSession` API](https://developer.mozilla.org/en-US/docs/Web/API/MediaSession).
 
-*This composable has only been tested with Vue 3*
+*This composable has only been tested with Vue 3.*
 
 ```ts
 let unmountMediaSession: (() => void) | undefined = useBrowserMediaSession(
@@ -87,8 +87,8 @@ onUnmounted(() => {
     }
 });
 
-// You must remount the mediaSession when the broadcast changes
-// if the item changes, you do not need to remount the mediaSession
+// You must remount the MediaSession whenever the broadcast changes.
+// Individual broadcast items changing does not require a remount.
 playback.on('broadcast.change', () => {
     if (unmountMediaSession !== undefined) {
         unmountMediaSession();
