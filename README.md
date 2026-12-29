@@ -44,7 +44,7 @@ const audioDriver = new BrowserAudioDriver(
 
 const engine = new BrowserPlaybackEngine(
     new BrowserOggDecoder(
-        '/assets/ogg-decoder.worker.js' // OGG decoder worker proxy (see #worker-script-proxy)
+        '/assets/gtatunes/ogg-decoder.worker.js' // OGG decoder worker proxy (see #worker-script-proxy)
     ),
     audioDriver,
     new GTATunesAudioController()
