@@ -1,0 +1,52 @@
+{
+    "name": "@gtatunes/browser-player",
+    "private": true,
+    "version": "0.0.1",
+    "type": "module",
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/types/index.d.ts",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "prepare": "npm run build"
+    },
+    "devDependencies": {
+        "@typescript/typescript6": "^6.0.2",
+        "typescript": "~7.1.2",
+        "vite": "^8.4.5",
+        "vite-plugin-dts": "^5.1.2"
+    },
+    "dependencies": {
+        "vue": "^3.5.48",
+        "@gtatunes/player-dk": "github:gtatunes/player-dk#v0.0.5-prerelease",
+        "@gtatunes/rest-dk": "github:gtatunes/rest-dk#v0.0.4-prerelease",
+        "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
+        "ogg-opus-decoder": "^1.7.5"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./BrowserAudioDriver": {
+            "types": "./dist/types/BrowserAudioDriver.d.ts",
+            "import": "./dist/BrowserAudioDriver.js"
+        },
+        "./BrowserOggDecoder": {
+            "types": "./dist/types/BrowserOggDecoder.d.ts",
+            "import": "./dist/BrowserOggDecoder.js"
+        },
+        "./BrowserPlaybackEngine": {
+            "types": "./dist/types/BrowserPlaybackEngine.d.ts",
+            "import": "./dist/BrowserPlaybackEngine.js"
+        },
+        "./useBrowserMediaSession": {
+            "types": "./dist/types/useBrowserMediaSession.d.ts",
+            "import": "./dist/useBrowserMediaSession.js"
+        }
+    },
+    "files": [
+        "dist"
+    ]
+}
