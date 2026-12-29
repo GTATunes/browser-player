@@ -17,6 +17,7 @@ export type BrowserMediaSessionOptions = Partial<{
 /** Bind the page's media controls to the same engine used by the on-screen UI. */
 export function useBrowserMediaSession<Item extends GTATunesPlayer.GameBroadcastItem>(
     playback: GTATunesPlayback<Item, BrowserPlaybackEngine>,
+    /** @deprecated */
     options?: BrowserMediaSessionOptions
 ): UnmountBrowserMediaSession | undefined {
     options ??= {};
