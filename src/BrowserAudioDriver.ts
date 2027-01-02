@@ -71,7 +71,6 @@ export class BrowserAudioDriver implements AudioDriver {
         pcmPlayerWorkletProxy?: string
     ) {
         this.pcmPlayerWorkletProxy = pcmPlayerWorkletProxy ?? pcmPlayerWorkletUrl;
-        console.log(this.pcmPlayerWorkletProxy);
         this.audio = audio;
         this.sessionAudioURL = URL.createObjectURL(createSessionAudioSource());
         this.audio.src = this.sessionAudioURL;

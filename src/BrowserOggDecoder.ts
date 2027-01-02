@@ -10,7 +10,6 @@ export class BrowserOggDecoder implements OggDecoder {
         oggDecoderWorkerProxy?: string
     ) {
         this.oggDecoderWorkerProxy = oggDecoderWorkerProxy ?? oggDecoderWorkerUrl;
-        console.log(oggDecoderWorkerProxy);
     }
 
     decodeOgg(ogg: ReadableStream<Uint8Array>, signal?: AbortSignal): ReadableStream<Float32Array> {
