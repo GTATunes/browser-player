@@ -1,7 +1,7 @@
 {
     "name": "@gtatunes/browser-player",
     "private": true,
-    "version": "0.0.2",
+    "version": "0.0.3",
     "type": "module",
     "main": "./dist/index.js",
     "module": "./dist/index.js",
@@ -19,7 +19,7 @@
     },
     "dependencies": {
         "vue": "^3.5.48",
-        "@gtatunes/player-dk": "github:gtatunes/player-dk#v0.0.5-prerelease",
+        "@gtatunes/player-dk": "github:gtatunes/player-dk#v0.0.6-prerelease",
         "@gtatunes/rest-dk": "github:gtatunes/rest-dk#v0.0.4-prerelease",
         "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
         "ogg-opus-decoder": "^1.7.5"
