@@ -11,7 +11,7 @@ Add the following package definition to your `package.json`:
 ```json
 {
     "dependencies": {
-        "@gtatunes/browser-player": "github:gtatunes/browser-player#v0.0.1-prerelease"
+        "@gtatunes/browser-player": "github:gtatunes/browser-player#v0.0.3-prerelease"
     }
 }
 ```
